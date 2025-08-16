@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abul Martial AI</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px; }
+    .container { max-width: 700px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2); }
+    .question { font-size:18px; margin:15px 0 10px; }
+    select, button { width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc; }
+    button { background:#007bff; color:#fff; cursor:pointer; }
+    button:hover { background:#0056b3; }
+    .result { margin-top:20px; padding:15px; border-radius:8px; background:#e9ecef; white-space:pre-wrap; min-height: 100px; }
+    
+    /* New styles for colorful output */
+    .ruling { color: #d9534f; font-weight: bold; font-size: 20px; }
+    .explanation { color: #5bc0de; margin-top: 15px; }
+    .consequences { color: #5cb85c; margin-top: 15px; }
+    .references { color: #f0ad4e; margin-top: 15px; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th { background-color: #337ab7; color: white; padding: 8px; text-align: left; }
+    td { padding: 8px; border-bottom: 1px solid #ddd; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .positive { color: green; }
+    .negative { color: red; }
+    .neutral { color: blue; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🕌 Abul Martial AI – Shari'ah Divorce Guidance</h2>
+    <form id="questionnaire">
+      <!-- 1. Namaz -->
+      <div class="question">1. क्या पत्नी नमाज़ पढ़ती है?</div>
+      <select name="namaz">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ, पढ़ती है</option>
+        <option value="no">नहीं पढ़ती</option>
+      </select>
+
+      <!-- 2. Roza -->
+      <div class="question">2. क्या पत्नी रमज़ान में रोज़ा रखती है?</div>
+      <select name="roza">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ, रखती है</option>
+        <option value="no">नहीं रखती</option>
+      </select>
+
+      <!-- 3. Hijab -->
+      <div class="question">3. क्या पत्नी हिजाब/पर्दा करती है?</div>
+      <select name="hijab">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ, करती है</option>
+        <option value="no">नहीं करती</option>
+      </select>
+
+      <!-- 4. Husband ki ita'at -->
+      <div class="question">4. क्या पत्नी शरई चीज़ों में पति की बात मानती है?</div>
+      <select name="obedience">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ, मानती है</option>
+        <option value="no">नहीं मानती, उल्टा जवाब देती है</option>
+      </select>
+
+      <!-- 5. Makeup photos -->
+      <div class="question">5. क्या पत्नी सोशल मीडिया पर मेकअप करके फोटो/स्टेटस लगाती है?</div>
+      <select name="photos">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ</option>
+        <option value="no">नहीं</option>
+      </select>
+
+      <!-- 6. Reels -->
+      <div class="question">6. क्या पत्नी शॉर्ट वीडियो/रील्स बनाती है?</div>
+      <select name="reels">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ</option>
+        <option value="no">नहीं</option>
+      </select>
+
+      <!-- 7. Ghair-mahram chats -->
+      <div class="question">7. क्या पत्नी गैर-महरम से चैट/कॉल करती है?</div>
+      <select name="chat">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ</option>
+        <option value="no">नहीं</option>
+      </select>
+
+      <!-- 8. Parties -->
+      <div class="question">8. क्या पत्नी डांस/गाने/पार्टियों में शामिल होती है?</div>
+      <select name="party">
+        <option value="">चुनें</option>
+        <option value="yes">हाँ</option>
+        <option value="no">नहीं</option>
+      </select>
+
+      <button type="button" id="analyzeBtn">🔍 कुरआन और हदीस के अनुसार विश्लेषण करें</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("questionnaire");
+    const resultDiv = document.getElementById("result");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+
+    analyzeBtn.addEventListener("click", async () => {
+      resultDiv.innerHTML = "<div style='color:#5bc0de'>⏳ कुरआन और हदीस के अनुसार विश्लेषण किया जा रहा है...</div>";
+
+      // Collect answers
+      const formData = new FormData(form);
+      let answers = {};
+      formData.forEach((val, key) => { answers[key] = val; });
+
+      // Build prompt with Dalil mapping
+      let prompt = "Analyze in Quran & Hadith light if husband should keep or divorce wife based on answers and provide response in Hindi with colorful formatting using HTML (use tables and bullet points where appropriate). Remove all ### markers. Structure the response with these sections:\n";
+      prompt += "1. <div class='ruling'>शरई निर्णय</div> (clearly state if divorce is recommended or not)\n";
+      prompt += "2. <div class='explanation'>विस्तृत व्याख्या</div> (explain the ruling with Islamic reasoning)\n";
+      prompt += "3. <div class='consequences'>परिणाम</div> (consequences for husband if he keeps such wife, in bullet points)\n";
+      prompt += "4. <div class='references'>कुरआन और हदीस के संदर्भ</div> (in a table format)\n\n";
+      
+      prompt += "Based on these answers:\n";
+      if(answers.namaz === "no") prompt += "❌ पत्नी नमाज़ नहीं पढ़ती। (कुरआन मरयम 19:59, हदीस मुस्लिम 82)\n";
+      if(answers.roza === "no") prompt += "❌ पत्नी रोज़ा नहीं रखती। (कुरआन 2:183, बुखारी 1901)\n";
+      if(answers.hijab === "no") prompt += "❌ पत्नी हिजाब नहीं करती। (कुरआन 24:31, 33:59)\n";
+      if(answers.obedience === "no") prompt += "❌ पत्नी पति की आज्ञा नहीं मानती। (कुरआन 4:34, बुखारी 5193)\n";
+      if(answers.photos === "yes") prompt += "❌ पत्नी मेकअप करके फोटो डालती है। (कुरआन 24:30-31, मुस्लिम 2128)\n";
+      if(answers.reels === "yes") prompt += "❌ पत्नी सार्वजनिक रील्स बनाती है। (कुरआन 33:33, बुखारी 5590)\n";
+      if(answers.chat === "yes") prompt += "❌ पत्नी गैर-महरम से चैट करती है। (कुरआन 17:32, बुखारी 6243)\n";
+      if(answers.party === "yes") prompt += "❌ पत्नी डांस/संगीत पार्टियों में शामिल होती है। (कुरआन 31:6, इब्न माजा 4020)\n";
+
+      prompt += "\nProvide the response in well-formatted Hindi with proper Islamic terminology and references.";
+
+      try {
+        const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer x4FTLzA5S3mjqJX42QYspPDuOfrLGpTJ"
+          },
+          body: JSON.stringify({
+            model: "mistral-large-latest",
+            messages: [{ role: "user", content: prompt }]
+          })
+        });
+
+        const data = await response.json();
+        if (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) {
+          resultDiv.innerHTML = data.choices[0].message.content;
+        } else {
+          resultDiv.innerHTML = "<div class='negative'>⚠️ API से प्रतिक्रिया अमान्य या खाली है।</div>";
+        }
+      } catch (err) {
+        resultDiv.innerHTML = "<div class='negative'>⚠️ त्रुटि: " + err.message + "</div>";
+      }
+    });
+  </script>
+</body>
+</html>
